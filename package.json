@@ -1,0 +1,45 @@
+{
+  "name": "gestion-choferes-campo-noble",
+  "version": "1.0.2",
+  "description": "Gestión de choferes Campo Noble S.A.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "publish": "electron-builder --win --x64 --publish always"
+  },
+  "build": {
+    "appId": "com.camponoble.gestionchoferes",
+    "productName": "Gestión Choferes CN",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "emiliolazarte-ux",
+        "repo": "gestion-choferes-cn"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gestión Choferes CN"
+    }
+  },
+  "dependencies": {
+    "googleapis": "^140.0.0",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
